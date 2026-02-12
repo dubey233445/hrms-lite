@@ -2,18 +2,36 @@
 
 A lightweight Human Resource Management System built with React, TailwindCSS, and Supabase.
 
+## Project Overview
+
+HRMS Lite is a basic internal HR tool designed for small teams to manage employee records and track daily attendance. It focuses on essential operations with a clean, professional, and responsive user interface.
+
+## Tech Stack
+
+-   **Frontend**: React (Vite)
+-   **Styling**: TailwindCSS
+-   **Backend/Database**: Supabase (PostgreSQL)
+-   **Routing**: React Router DOM (v7)
+-   **Icons**: Lucide React
+
 ## Features
 
-- **Dashboard**: Overview of total employees and daily attendance stats.
-- **Employee Management**: Add, list, view, and delete employees.
-- **Attendance Tracking**: Mark daily attendance (Present/Absent) and sync with the database.
+-   **Dashboard**: Overview of total employees and daily attendance stats.
+-   **Employee Management**:
+    -   Add new employees.
+    -   View list of all employees.
+    -   Delete employee records.
+-   **Attendance Tracking**:
+    -   Mark daily attendance (Present/Absent).
+    -   Filter view by date.
+    -   Visual indicators for attendance status.
 
 ## Prerequisites
 
-- Node.js (v18 or higher)
-- Supabase Account
+-   Node.js (v18 or higher)
+-   Supabase Account
 
-## Setup
+## Setup & Run Locally
 
 1.  **Clone/Download the repository**.
 2.  **Install dependencies**:
@@ -21,19 +39,24 @@ A lightweight Human Resource Management System built with React, TailwindCSS, an
     npm install
     ```
 3.  **Environment Variables**:
-    - Copy `.env.example` to `.env`.
-    - Update `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` with your Supabase credentials.
+    -   Create a `.env` file in the root directory.
+    -   Add your Supabase credentials:
+        ```
+        VITE_SUPABASE_URL=your_project_url
+        VITE_SUPABASE_ANON_KEY=your_anon_key
+        ```
 4.  **Database Setup**:
-    - Run the SQL script found in `supabase_schema.sql` in your Supabase SQL Editor to create the necessary tables and policies.
+    -   Go to your Supabase project's SQL Editor.
+    -   Run the script located in `supabase_schema.sql` to create tables and RLS policies.
 5.  **Run the application**:
     ```bash
     npm run dev
     ```
+    Open your browser to `http://localhost:5173`.
 
-## Technology Stack
+## Assumptions & Limitations
 
-- **Frontend**: React (Vite)
-- **Styling**: TailwindCSS
-- **Backend/DB**: Supabase
-- **Icons**: Lucide React
-- **Routing**: React Router DOM
+-   **Authentication**: The current version assumes a single admin user. There is no login/signup functionality implemented.
+-   **Validation**: Basic client-side validation is in place. Advanced server-side validation rules are minimal.
+-   **Attendance**: Currently, attendance is marked per day. Historical reporting or complex leave management is out of scope.
+-   **Deployment**: When deploying (e.g., to Vercel), you must manually add the Environment Variables in the platform's settings as `.env` is not committed.
